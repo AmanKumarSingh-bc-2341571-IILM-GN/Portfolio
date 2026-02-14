@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HTML vs CSS — Side by Side Comparison</title>
+  <meta name="description" content="Interactive comparison between HTML and CSS - Understand the differences visually">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Theme variables ---------- */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --text: #e6eef8;
+      --muted: #94a3b8;
+      --html-color: #e34c26;
+      --html-bg: rgba(227, 76, 38, 0.15);
+      --css-color: #264de4;
+      --css-bg: rgba(38, 77, 228, 0.15);
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    /* ---------- Reset & base ---------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{font-family:Roboto,system-ui,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+    body{min-height:100vh}
+
+    /* ---------- Header ---------- */
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;background:var(--card);border-bottom:1px solid var(--glass)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#7c3aed);display:grid;place-items:center;font-weight:800;color:#021124;font-size:18px}
+    .nav-links{display:flex;gap:20px}
+    .nav-links a{color:var(--text);text-decoration:none;font-weight:500;padding:8px 16px;border-radius:8px;transition:background 0.3s}
+    .nav-links a:hover{background:var(--glass)}
+
+    /* ---------- Hero ---------- */
+    .hero{text-align:center;padding:60px 20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    .hero h1{font-size:clamp(32px,5vw,56px);font-weight:700;margin-bottom:16px}
+    .hero h1 span.html-text{color:var(--html-color)}
+    .hero h1 span.css-text{color:var(--css-color)}
+    .hero p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto}
+
+    /* ---------- Side by Side Comparison ---------- */
+    .comparison{padding:40px;max-width:1400px;margin:0 auto}
+    .comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+    
+    .lang-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .lang-header{padding:20px 24px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--glass)}
+    .lang-icon{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:24px}
+    .html-card .lang-icon{background:var(--html-bg);color:var(--html-color)}
+    .css-card .lang-icon{background:var(--css-bg);color:var(--css-color)}
+    .lang-title{font-size:28px;font-weight:700}
+    .html-card .lang-title{color:var(--html-color)}
+    .css-card .lang-title{color:var(--css-color)}
+    .lang-desc{padding:20px 24px;color:var(--muted);border-bottom:1px solid var(--glass)}
+
+    /* Code blocks */
+    .code-section{padding:20px 24px}
+    .code-label{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px}
+    .code-block{background:#0a0f1a;border-radius:10px;padding:20px;font-family:'Fira Code',monospace;font-size:14px;line-height:1.7;overflow-x:auto;white-space:pre}
+    .code-block .tag{color:var(--html-color)}
+    .code-block .attr{color:#ff7b72}
+    .code-block .value{color:#a5d6ff}
+    .code-block .prop{color:var(--css-color)}
+    .code-block .val{color:#79c0ff}
+
+    /* Features list */
+    .features{padding:20px 24px}
+    .feature-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--glass)}
+    .feature-item:last-child{border-bottom:none}
+    .feature-icon{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+    .html-card .feature-icon{background:var(--html-bg);color:var(--html-color)}
+    .css-card .feature-icon{background:var(--css-bg);color:var(--css-color)}
+    .feature-text{font-size:15px}
+
+    /* Live Demo Section */
+    .demo-section{padding:40px;max-width:1400px;margin:0 auto}
+    .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+    .demo-box{background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+    .demo-title{font-size:22px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+    .demo-preview{background:#0a0f1a;border-radius:10px;padding:30px;min-height:200px;display:flex;align-items:center;justify-content:center}
+
+    /* HTML Demo - Plain without CSS */
+    .html-demo-content{
+      font-family: Arial, sans-serif;
+    }
+    .html-demo-content h1{
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .html-demo-content p{
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .html-demo-content .button{
+      display: inline-block;
+      background: #ccc;
+      color: #333;
+      padding: 10px 20px;
+      border-radius: 4px;
+    }
+
+    /* CSS Demo - Styled version */
+    .css-demo-content{
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .css-demo-content h1{
+      font-size: 32px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    .css-demo-content p{
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .css-demo-content .button{
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .css-demo-content .button:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    /* Key Differences Table */
+    .differences{padding:40px;max-width:1200px;margin:0 auto}
+    .diff-table{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:30px}
+    .diff-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--glass)}
+    .diff-row:last-child{border-bottom:none}
+    .diff-header{background:var(--glass);padding:16px 20px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+    .diff-cell{padding:20px;border-right:1px solid var(--glass);font-size:15px}
+    .diff-cell:last-child{border-right:none}
+    .diff-cell.html-cell{color:var(--html-color)}
+    .diff-cell.css-cell{color:var(--css-color)}
+
+    /* Footer */
+    footer{text-align:center;padding:40px;color:var(--muted);border-top:1px solid var(--glass);margin-top:40px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .comparison-grid,.demo-grid{grid-template-columns:1fr}
+      .diff-row{grid-template-columns:1fr}
+      .diff-header{display:none}
+      .diff-cell{border-right:none;border-bottom:1px solid var(--glass)}
+    }
+    @media (max-width:600px){
+      header{padding:16px 20px;flex-direction:column;gap:16px}
+      .comparison,.demo-section,.differences{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AK</div>
+      <div style="font-weight:800;font-size:18px">Aman Kumar Singh</div>
+    </div>
+    <nav class="nav-links">
+      <a href="portfolio.html">← Back to Portfolio</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>
+      <span class="html-text">HTML</span> vs <span class="css-text">CSS</span>
+    </h1>
+    <p>Understanding the fundamental differences between HTML (structure) and CSS (style) side by side</p>
+  </section>
+
+  <!-- Side by Side Code Comparison -->
+  <section class="comparison">
+    <div class="comparison-grid">
+      <!-- HTML Card -->
+      <div class="lang-card html-card">
+        <div class="lang-header">
+          <div class="lang-icon"></></div>
+          <div>
+            <div class="lang-title">HTML</div>
+            <div style="color:var(--muted);font-size:14px">HyperText Markup Language</div>
+          </div>
+        </div>
+        <div class="lang-desc">
+          <strong>Purpose:</strong> Defines the structure and content of a webpage. It's the skeleton of any website.
+        </div>
+        
+        <div class="code-section">
+          <div class="code-label">Code Example</div>
+          <div class="code-block"><span class="tag"><!-- This is HTML --></span>
+<span class="tag"><header></span>
+  <span class="tag"><h1></span>Welcome<span class="tag"></h1></span>
+  <span class="tag"><nav></span>
+    <span class="tag"><a</span> <span class="attr">href</span>=<span class="value">"/about"</span><span class="tag">></span>About<span class="tag"></a></span>
+  <span class="tag"></nav></span>
+<span class="tag"></header></span>
+<span class="tag"><main></span>
+  <span class="tag"><article></span>
+    <span class="tag"><h2></span>My Article<span class="tag"></h2></span>
+    <span class="tag"><p></span>Content goes here...<span class="tag"></p></span>
+  <span class="tag"></article></span>
+<span class="tag"></main></span></div>
+        </div>
+
+        <div class="features">
+          <div class="code-label">Key Characteristics</div>
+          <div class="feature-item">
+            <div class="feature-icon">📋</div>
+            <div class="feature-text"><strong>Content Structure</strong> — Organizes text, images, links</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏷️</div>
+            <div class="feature-text"><strong>Elements/Tags</strong> — <div>, <p>, <h1>, <img>, etc.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔗</div>
+            <div class="feature-text"><strong>Links & Resources</strong> — Connects pages together</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📝</div>
+            <div class="feature-text"><strong>Semantic Meaning</strong> — Describes what content IS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CSS Card -->
+      <div class="lang-card css-card">
+        <div class="lang-header">
+          <div class="lang-icon">#</div>
+          <div>
+            <div class="lang-title">CSS</div>
+            <div style="color:var(--muted);font-size:14px">Cascading Style Sheets</div>
+          </div>
+        </div>
+        <div class="lang-desc">
+          <strong>Purpose:</strong> Controls the visual presentation, layout, and design. It's the skin/beauty of a website.
+        </div>
+
+        <div class="code-section">
+          <div class="code-label">Code Example</div>
+          <div class="code-block"><span class="tag">/* This is CSS */</span>
+<span class="prop">header</span> {
+  <span class="prop">background</span>: <span class="val">linear-gradient</span>(135deg, #667eea, #764ba2);
+  <span class="prop">padding</span>: <span class="val">20px</span>;
+  <span class="prop">border-radius</span>: <span class="val">12px</span>;
+  <span class="prop">box-shadow</span>: <span class="val">0 10px 30px rgba(0,0,0,0.2)</span>;
+}
+
+<span class="prop">h1</span> {
+  <span class="prop">color</span>: <span class="val">#ffffff</span>;
+  <span class="prop">font-size</span>: <span class="val">2.5rem</span>;
+  <span class="prop">font-weight</span>: <span class="val">700</span>;
+  <span class="prop">text-align</span>: <span class="val">center</span>;
+}
+
+<span class="prop">nav a</span> {
+  <span class="prop">color</span>: <span class="val">#e6eef8</span>;
+  <span class="prop">text-decoration</span>: <span class="val">none</span>;
+  <span class="prop">padding</span>: <span class="val">10px 20px</span>;
+  <span class="prop">transition</span>: <span class="val">all 0.3s ease</span>;
+}</div>
+        </div>
+
+        <div class="features">
+          <div class="code-label">Key Characteristics</div>
+          <div class="feature-item">
+            <div class="feature-icon">🎨</div>
+            <div class="feature-text"><strong>Visual Design</strong> — Colors, fonts, spacing</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📐</div>
+            <div class="feature-text"><strong>Layout</strong> — Flexbox, Grid, positioning</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✨</div>
+            <div class="feature-text"><strong>Animations</strong> — Transitions, keyframes</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <div class="feature-text"><strong>Responsiveness</strong> — Media queries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Demo Section -->
+  <section class="demo-section">
+    <h2 style="text-align:center;font-size:32px;margin-bottom:10px">🎯 Live Demo: Same HTML, Different CSS</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:30px">See how CSS transforms plain HTML into beautiful designs</p>
+    
+    <div class="demo-grid">
+      <div class="demo-box">
+        <div class="demo-title">
+          <span style="color:var(--html-color)">□</span> Without CSS (Plain HTML)
+        </div>
+        <div class="demo-preview">
+          <div class="html-demo-content">
+            <h1>Welcome to My Website</h1>
+            <p>This is a paragraph of text that provides some information about the content on this page.</p>
+            <span class="button">Click Me</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div class="demo-title">
+          <span style="color:var(--css-color)">#</span> With CSS Styling
+        </div>
+        <div class="demo-preview">
+          <div class="css-demo-content">
+            <h1>Welcome to My Website</h1>
+            <p>This is a paragraph of text that provides some information about the content on this page.</p>
+            <span class="button">Click Me</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Differences Table -->
+  <section class="differences">
+    <h2 style="text-align:center;font-size:32px;margin-bottom:10px">📊 Key Differences</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:30px">Quick comparison between HTML and CSS</p>
+    
+    <div class="diff-table">
+      <div class="diff-row">
+        <div class="diff-header">Aspect</div>
+        <div class="diff-header" style="color:var(--html-color)">HTML</div>
+        <div class="diff-header" style="color:var(--css-color)">CSS</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-cell" style="font-weight:600">Full Form</div>
+        <div class="diff-cell html-cell">HyperText Markup Language</div>
+        <div class="diff-cell css-cell">Cascading Style Sheets</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-cell" style="font-weight:600">Purpose</div>
+        <div class="diff-cell html-cell">Structure & Content</div>
+        <div class="diff-cell css-cell">Presentation & Design</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-cell" style="font-weight:600">File Extension</div>
+        <div class="diff-cell html-cell">.html, .htm</div>
+        <div class="diff-cell css-cell">.css</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-cell" style="font-weight:600">Syntax</div>
+        <div class="diff-cell html-cell">Tags < ></div>
+        <div class="diff-cell css-cell">Selectors & Properties</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-cell" style="font-weight:600">Used For</div>
+        <div class="diff-cell html-cell">Creating web pages</div>
+        <div class="diff-cell css-cell">Styling web pages</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-cell" style="font-weight:600">Can It...</div>
+        <div class="diff-cell html-cell">Display content ✓</div>
+        <div class="diff-cell css-cell">Style content ✓</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-cell" style="font-weight:600">Cannot Do</div>
+        <div class="diff-cell html-cell">Create animations/logic</div>
+        <div class="diff-cell css-cell">Define page structure</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with ❤️ by <strong>Aman Kumar Singh</strong></p>
+    <p style="margin-top:8px;font-size:14px">Full-stack Developer & UI/UX Designer</p>
+  </footer>
+</body>
+</html>

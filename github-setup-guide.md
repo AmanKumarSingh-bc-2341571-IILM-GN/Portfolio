@@ -1,4 +1,4 @@
-# How to Connect Your Portfolio to GitHub
+git --version# How to Connect Your Portfolio to GitHub
 
 This guide will help you push your portfolio code to GitHub and host it for free using GitHub Pages.
 
