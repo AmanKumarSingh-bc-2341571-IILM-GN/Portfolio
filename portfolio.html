@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aman Kumar Singh — Interactive Portfolio</title>
+  <meta name="description" content="Interactive portfolio of Aman Kumar Singh — Full-stack Developer & UI/UX Designer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Theme variables ---------- */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --text: #e6eef8;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #7c3aed;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+    [data-theme="light"] {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #0b1220;
+      --muted: #55607a;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --glass: rgba(0,0,0,0.04);
+      --shadow: 0 8px 22px rgba(4,6,20,0.06);
+    }
+
+    /* ---------- Reset & base ---------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Roboto,system-ui,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+    a{color:var(--accent);text-decoration:none}
+    .wrap{max-width:1100px;margin:28px auto;padding:16px}
+
+    /* ---------- Header ---------- */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);box-shadow:var(--shadow)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#021124}
+    nav{display:flex;gap:8px;align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;font-weight:600;color:var(--text);opacity:0.95}
+    .nav-actions{display:flex;gap:8px;align-items:center}
+
+    /* ---------- Theme toggle ---------- */
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:999px;background:var(--glass);cursor:pointer;border:1px solid rgba(255,255,255,0.04)}
+    .theme-toggle .icon{font-size:16px}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:18px}
+    .type{font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.05}
+    .lead{color:var(--muted);margin-top:10px;font-size:15px}
+    .cta{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021124}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--accent)}
+
+    /* ---------- Profile card ---------- */
+    .profile-card{background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--glass);box-shadow:var(--shadow)}
+    .avatar{height:260px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#08263b,#0b3b6a);display:grid;place-items:center}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+    .avatar img:hover{transform:scale(1.04)}
+    .contact-line{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* ---------- Cards & sections ---------- */
+    section{margin-top:22px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--glass);box-shadow:var(--shadow)}
+    .muted{color:var(--muted)}
+
+    /* ---------- Projects ---------- */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+    .project{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);transition:transform .28s,box-shadow .28s}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.5)}
+    .project h4{color:var(--accent);margin-bottom:6px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* ---------- Skills ---------- */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .skills-category{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    .skills-category h3{color:var(--accent);margin-bottom:8px}
+    .skill-pill{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);margin:6px;font-weight:600}
+    .progress{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden;margin-top:8px}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width 1s cubic-bezier(.2,.9,.3,1)}
+
+    /* ---------- Contact ---------- */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:14px;margin-top:12px}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;color:var(--text)}
+    .contact-form button{margin-top:8px}
+
+    /* ---------- Footer ---------- */
+    footer{text-align:center;margin-top:28px;color:var(--muted);font-size:14px}
+
+    /* ---------- Cursor ---------- */
+    .cursor{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(135deg,var(--accent),var(--accent-2));transform:translate(-50%,-50%) scale(1);transition:transform .12s linear}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:stretch;gap:10px}
+      nav{justify-content:flex-end}
+    }
+    @media (max-width:480px){
+      .avatar{height:200px}
+      .logo{width:44px;height:44px}
+      .type{font-size:22px}
+    }
+
+    /* reveal animation utility */
+    .reveal{opacity:0;transform:translateY(8px);transition:all .6s cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <div class="wrap" id="app">
+    <header class="reveal" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AK</div>
+        <div>
+          <div style="font-weight:800">Aman Kumar Singh</div>
+          <div class="muted" style="font-size:13px">Full-stack Developer • UI/UX Designer • B.C.A Student</div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+
+        <div class="nav-actions" style="margin-left:10px">
+          <a href="resume.pdf" download style="padding:8px 10px;border-radius:8px;background:var(--glass)">Resume</a>
+
+          <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme">
+            <span class="icon" id="themeIcon">🌙</span>
+            <span id="themeLabel" style="font-weight:700;font-size:13px">Theme</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero reveal" id="about" aria-labelledby="intro-heading">
+        <div>
+          <div class="type" id="typed">Hi, I'm <span style="color:var(--accent)">Aman</span> —</div>
+          <div class="lead">I build user-friendly web applications, design intuitive UI/UX, develop REST APIs, and create small ML prototypes.</div>
+
+          <div class="cta">
+            <button class="btn btn-primary" id="viewProjects">See Projects</button>
+            <button class="btn btn-ghost" id="contactMe">Contact Me</button>
+          </div>
+
+          <div style="margin-top:12px" class="muted">📧 <a href="mailto:amansingh936628@gmail.com">amansingh936628@gmail.com</a></div>
+        </div>
+
+        <aside class="profile-card" aria-label="Profile card">
+          <div class="avatar" id="avatar">
+            <!-- Put your photo file (myphoto.jpg) in the same folder as this file -->
+            <img src="myphoto.jpg" alt="Aman Kumar Singh" id="profileImg" />
+          </div>
+
+          <div class="contact-line">
+            <div>
+              <div style="font-weight:700">Contact</div>
+              <div class="muted" style="font-size:13px">amansingh936628@gmail.com</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700">Quick Links</div>
+              <div class="muted" style="font-size:13px"><a href="#projects">Projects</a> • <a href="#skills">Skills</a></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <section id="experience" class="card reveal">
+  <h3>Internship Experience</h3>
+
+  <div class="projects">
+
+    <!-- UI/UX Internship -->
+    <div class="project">
+      <h4>UI/UX Designer Intern</h4>
+      <div class="muted">Inspire Infotech Pvt. Ltd. • June 2024 – August 2024</div>
+
+      <p class="muted" style="margin-top:8px">
+        Worked as a UI/UX Designer Intern where I designed a rental mobile application using Figma.
+        Created wireframes, high-fidelity UI screens, and interactive prototypes with a strong focus
+        on usability, clean layouts, and user-centric design. Collaborated with developers to ensure
+        smooth design handoff and consistent user experience across screens.
+      </p>
+
+      <div class="tags">
+        <span class="tag">UI/UX Design</span>
+        <span class="tag">Figma</span>
+        <span class="tag">Wireframing</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">Design Systems</span>
+      </div>
+    </div>
+
+    <!-- Python Internship -->
+    <div class="project">
+      <h4>Python Developer Intern</h4>
+      <div class="muted">YBI Foundation • June 2025 – July 2025</div>
+
+      <p class="muted" style="margin-top:8px">
+        Worked as a Python Developer Intern where I built a Sentiment Analysis project using
+        Natural Language Processing (NLP). Implemented text preprocessing, sentiment classification,
+        and result analysis using Python. The project was developed and executed using Google Colab,
+        strengthening my understanding of Python programming and NLP concepts.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Sentiment Analysis</span>
+        <span class="tag">Google Colab</span>
+        <span class="tag">Machine Learning</span>
+      </div>
+    </div>
+
+  </div>
+  
+</section>
+
+      <section id="projects" class="card reveal">
+        <h3>Featured Projects</h3>
+      <div class="projects">
+
+  <!-- Test Hub -->
+  <div class="project">
+    <h4>Test Hub</h4>
+    <div class="muted">Web Application Project</div>
+
+    <p class="muted" style="margin-top:8px">
+      Developed a web-based platform called <strong>Test Hub</strong> that allows users to
+      practice and evaluate their knowledge through online tests. The project focuses on
+      a clean user interface, easy navigation, and an interactive experience for learners.
+    </p>
+
+    <div class="tags">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Frontend</span>
+    </div>
+  </div>
+
+  <!-- Spotify Clone -->
+  <div class="project">
+    <h4>Spotify Clone</h4>
+    <div class="muted">Frontend Web Application</div>
+
+    <p class="muted" style="margin-top:8px">
+      Designed and developed a <strong>Spotify Clone</strong> replicating the user interface
+      of the Spotify music streaming platform. Implemented features such as song listing,
+      play/pause controls, and responsive design to deliver an engaging music experience.
+    </p>
+
+    <div class="tags">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">UI Design</span>
+    </div>
+  </div>
+
+</div>
+
+      </section>
+
+      <section id="skills" class="card reveal">
+        <h3>Skills</h3>
+        <div class="skills-grid">
+          <div class="skills-category" aria-label="Languages">
+            <h3>Languages</h3>
+            <div class="skill-pill">C</div><div class="skill-pill">C++</div><div class="skill-pill">Python</div>
+            <div class="skill-pill">JavaScript</div><div class="skill-pill">HTML</div><div class="skill-pill">CSS</div>
+            <div class="progress" data-val="90"><i></i></div>
+          </div>
+
+          <div class="skills-category" aria-label="Technologies">
+            <h3>Technologies & Frameworks</h3>
+            <div class="skill-pill">UI/UX Design</div><div class="skill-pill">React.js</div>
+            <div class="skill-pill">Node.js</div><div class="skill-pill">Express.js</div>
+            <div class="progress" data-val="80"><i></i></div>
+          </div>
+
+          <div class="skills-category" aria-label="Cloud and Databases">
+            <h3>Cloud & Databases</h3>
+            <div class="skill-pill">Cloud Computing</div><div class="skill-pill">MongoDB</div>
+            <div class="skill-pill">MySQL</div><div class="skill-pill">Firebase</div>
+            <div class="progress" data-val="75"><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="card reveal">
+        <h3>Contact</h3>
+        <div class="contact-grid">
+          <form class="contact-form" id="contactForm" aria-label="Contact form">
+            <input id="cname" placeholder="Your name" required />
+            <input id="cemail" type="email" placeholder="Your email" required />
+            <textarea id="cmsg" rows="5" placeholder="Your message" required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <p class="muted">
+  📄 Resume:
+  <a href="resume.pdf" target="_blank">View / Download Resume</a>
+</p>
+
+          </form>
+
+          <aside style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);">
+            <div style="font-weight:700">Get in touch</div>
+            <div class="muted" style="margin-top:8px">Email: <a href="mailto:amansingh936628@gmail.com">amansingh936628@gmail.com</a></div>
+            <div class="muted" style="margin-top:6px">Resume: <a href="resume.pdf" download>Download</a></div>
+            <div style="margin-top:12px"><strong>Availability:</strong> Open to internships & freelance projects</div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Aman Kumar Singh • Built with ❤️
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Reveal on scroll ----------
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(r => obs.observe(r));
+
+    // ---------- Typed intro ----------
+    const typedEl = document.getElementById('typed');
+    const phrases = ["Hi, I'm <span style='color:var(--accent)'>Aman</span> —","Full-stack Developer","UI/UX Designer","B.C.A Student & Problem Solver"];
+    let tI = 0, tJ = 0, forward = true;
+    setInterval(() => {
+      const p = phrases[tI];
+      typedEl.innerHTML = p.slice(0, tJ);
+      if (forward) { tJ++; if (tJ > p.length) { forward = false; setTimeout(()=>{},700); } }
+      else { tJ--; if (tJ <= 0) { forward = true; tI = (tI + 1) % phrases.length; } }
+    }, 60);
+
+    // ---------- Floating cursor ----------
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a,button,.project').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%,-50%) scale(1.7)');
+      el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+    });
+
+    // ---------- Progress bars ----------
+    const progEls = document.querySelectorAll('.progress');
+    const progObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const val = e.target.getAttribute('data-val') || 80;
+          const bar = e.target.querySelector('i'); if (bar) bar.style.width = val + '%';
+        }
+      });
+    }, { threshold: 0.2 });
+    progEls.forEach(p => progObs.observe(p));
+
+    // ---------- Contact form (demo) ----------
+    document.getElementById('contactForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const msg = document.getElementById('cmsg').value.trim();
+      const messages = JSON.parse(localStorage.getItem('msgs') || '[]');
+      messages.push({ name, email, msg, ts: new Date().toISOString() });
+      localStorage.setItem('msgs', JSON.stringify(messages));
+      alert('Thanks — message saved locally. Replace with a backend endpoint to receive messages.');
+      ev.target.reset();
+    });
+
+    // ---------- Year ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Theme toggle (persist) ----------
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const root = document.documentElement;
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'light' ? '🌞' : '🌙';
+      themeToggle.setAttribute('aria-pressed', theme === 'light');
+    }
+    // Default: Dark, but check saved preference or OS preference
+    const saved = localStorage.getItem('theme');
+    if (saved) applyTheme(saved);
+    else {
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyTheme(prefersLight ? 'light' : 'dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('theme', next);
+    });
+
+    // ---------- Simple project tilt on mouse for larger screens ----------
+    document.querySelectorAll('.project').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 820) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) rotateX(${ -y * 4 }deg) rotateY(${ x * 6 }deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  </script>
+</body>
+</html>
